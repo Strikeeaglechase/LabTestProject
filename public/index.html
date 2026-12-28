@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<style>
+		html,
+		body {
+			margin: 0;
+			padding: 0;
+			font-family: monospace;
+			background-color: #000000;
+			color: #ffffff;
+			text-align: center;
+		}
+	</style>
+</head>
+
+<body>
+	<h1>Project Successfully Running In Cluster</h1>
+</body>
+
+<script>
+	async function checkStatus() {
+		const req = fetch("/api/status");
+		const res = await req;
+		const data = await res.json();
+		console.log(data);
+
+		const element = document.createElement("p");
+		element.textContent = JSON.stringify(data);
+		document.body.appendChild(element);
+	}
+
+	checkStatus();
+</script>
+
+</html>

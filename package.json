@@ -4,7 +4,9 @@
 	"description": "",
 	"type": "module",
 	"main": "dist/index.js",
-	"scripts": {},
+	"scripts": {
+		"check": "tsc -p tsconfig.json --noEmit --skipLibCheck"
+	},
 	"keywords": [],
 	"author": "",
 	"license": "ISC",

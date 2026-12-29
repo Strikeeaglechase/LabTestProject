@@ -1,0 +1,21 @@
+steps:
+  - name: check
+    image: node:26.15.1-bookworm-slim
+    commands:
+      - npm ci
+      - npm run check
+    when:
+      - event: [push, pull_request, manual]
+
+  - name: publish
+    image: woodpeckerci/plugin-kaniko:2.3.5
+    settings:
+      registry: ghcr.io
+      repo: ghcr.io/strikeeaglechase/labtestproject
+      tags: ${CI_COMMIT_SHA}
+      username: Strikeeaglechase
+      password:
+        from_secret: ghcr_token
+    when:
+      - event: push
+        branch: master

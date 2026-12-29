@@ -12,21 +12,10 @@ steps:
     settings:
       registry: ghcr.io
       repo: ghcr.io/strikeeaglechase/labtestproject
-      tags: ${CI_COMMIT_SHA}
+      tags: ${CI_COMMIT_SHA},master
       username: Strikeeaglechase
       password:
         from_secret: ghcr_token
-    when:
-      - event: push
-        branch: master
-
-  - name: promote
-    image: node:26.15.1-bookworm-slim
-    environment:
-      HOMELAB_GIT_TOKEN:
-        from_secret: ghcr_token
-    commands:
-      - node scripts/promote-home-lab.mjs
     when:
       - event: push
         branch: master

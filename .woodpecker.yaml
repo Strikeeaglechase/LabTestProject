@@ -19,3 +19,14 @@ steps:
     when:
       - event: push
         branch: master
+
+  - name: promote
+    image: node:26.15.1-bookworm-slim
+    environment:
+      HOMELAB_GIT_TOKEN:
+        from_secret: ghcr_token
+    commands:
+      - node scripts/promote-home-lab.mjs
+    when:
+      - event: push
+        branch: master
